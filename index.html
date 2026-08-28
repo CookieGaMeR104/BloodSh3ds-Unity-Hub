@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BSUH</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080808;
+    color: #ffffff;
+    line-height: 1.5;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+nav {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    background: rgba(12, 12, 12, 0.97);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 50px;
+    z-index: 1000;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.6);
+    border-bottom: 1px solid #d10000;
+}
+
+nav h2 {
+    color: #ff1a1a;
+    white-space: nowrap;
+}
+
+nav div {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #e00000;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 120px 20px 40px;
+
+    background:
+        linear-gradient(
+            rgba(11, 11, 13, 0.65),
+            rgba(11, 11, 13, 0.65)
+        ),
+        url("Background/BackGround.png") center/cover no-repeat;
+}
+
+.hero h1 {
+    font-size: 65px;
+    margin-bottom: 20px;
+    color: #ff1a1a;
+    text-shadow: 0 0 25px rgba(255, 26, 26, 0.35);
+}
+
+.hero p {
+    color: #d0d0d0;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+/* =========================
+   DISCORD BUTTON
+========================= */
+
+.discord {
+    display: inline-block;
+    background: #ff1a1a;
+    color: #080808;
+    text-decoration: none;
+    padding: 16px 35px;
+    border-radius: 12px;
+    font-size: 20px;
+    font-weight: bold;
+    transition: 0.3s;
+    box-shadow: 0 0 20px rgba(255, 26, 26, 0.25);
+    margin-top: 20px;
+}
+
+.discord:hover {
+    background: #e00000;
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(224, 0, 0, 0.35);
+}
+
+/* =========================
+   SECTIONS
+========================= */
+
+section {
+    padding: 100px 50px;
+    scroll-margin-top: 80px;
+}
+
+section h1 {
+    text-align: center;
+    margin-bottom: 50px;
+    font-size: 45px;
+    color: #ff1a1a;
+}
+
+/* =========================
+   GRID
+========================= */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.card {
+    background: #161616;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+    transition: 0.3s;
+    border: 1px solid #555555;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.35);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: #ff1a1a;
+    box-shadow: 0 10px 30px rgba(255, 26, 26, 0.15);
+}
+
+.card h2 {
+    margin-bottom: 15px;
+    color: #ffffff;
+}
+
+.card p {
+    color: #d0d0d0;
+    margin-bottom: 25px;
+}
+
+/* =========================
+   DOWNLOAD BUTTON
+========================= */
+
+.download {
+    display: inline-block;
+    background: #e00000;
+    color: #080808;
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.download:hover {
+    background: #ff4d4d;
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(224, 0, 0, 0.3);
+}
+
+.download.soon {
+    background: #ff1a1a;
+    color: #b0b0b0;
+    pointer-events: none;
+    cursor: default;
+}
+
+/* =========================
+   BOOSTER AREA
+========================= */
+
+#Booster {
+    min-height: 80vh;
+    background:
+        radial-gradient(
+            circle at center,
+            #2a0000 0%,
+            #080808 65%
+        );
+}
+
+/* Password box */
+
+.booster-box {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 40px;
+    text-align: center;
+
+    background: #161616;
+    border: 1px solid #d10000;
+    border-radius: 16px;
+
+    box-shadow:
+        0 0 35px rgba(209, 0, 0, 0.15);
+
+    animation: fadeIn 0.5s ease;
+}
+
+.booster-box h2 {
+    color: #ff1a1a;
+    margin-bottom: 10px;
+}
+
+.booster-box p {
+    color: #d0d0d0;
+    margin-bottom: 25px;
+}
+
+/* Booster input */
+
+.booster-input {
+    width: 100%;
+    padding: 14px;
+
+    background: #080808;
+    color: #ffffff;
+
+    border: 1px solid #555555;
+    border-radius: 8px;
+
+    font-size: 16px;
+    outline: none;
+
+    margin-bottom: 15px;
+}
+
+.booster-input:focus {
+    border-color: #ff1a1a;
+
+    box-shadow:
+        0 0 12px rgba(255, 26, 26, 0.2);
+}
+
+/* Booster button */
+
+.booster-button {
+    width: 100%;
+    padding: 14px;
+
+    background: #ff1a1a;
+    color: #080808;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.booster-button:hover {
+    background: #e00000;
+
+    transform: scale(1.02);
+
+    box-shadow:
+        0 0 20px rgba(224, 0, 0, 0.25);
+}
+
+/* Error message */
+
+.error-message {
+    display: none;
+    color: #ff4d4d !important;
+    margin-top: 15px;
+    margin-bottom: 0 !important;
+}
+
+/* Booster content */
+
+.booster-content {
+    display: none;
+
+    max-width: 800px;
+    margin: 0 auto;
+
+    text-align: center;
+
+    animation: fadeIn 0.6s ease;
+}
+
+.booster-content > h2 {
+    color: #ff1a1a;
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+.booster-card {
+    background: #161616;
+
+    border: 1px solid #d10000;
+    border-radius: 16px;
+
+    padding: 35px;
+
+    box-shadow:
+        0 0 35px rgba(209, 0, 0, 0.15);
+}
+
+.booster-card h3 {
+    font-size: 25px;
+    margin-bottom: 15px;
+    color: #ffffff;
+}
+
+.booster-card p {
+    color: #d0d0d0;
+    margin-bottom: 25px;
+}
+
+/* =========================
+   SIGN UP
+========================= */
+
+#signup {
+    min-height: 70vh;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #2a0000 0%,
+            #080808 65%
+        );
+}
+
+.signup-box {
+    max-width: 500px;
+    margin: 0 auto;
+
+    background: #161616;
+
+    border: 1px solid #d10000;
+    border-radius: 16px;
+
+    padding: 40px;
+
+    box-shadow:
+        0 0 35px rgba(209, 0, 0, 0.15);
+}
+
+.signup-box label {
+    display: block;
+    text-align: left;
+
+    color: #ff1a1a;
+
+    margin-bottom: 8px;
+
+    font-weight: bold;
+}
+
+.signup-box input {
+    width: 100%;
+    padding: 14px;
+
+    margin-bottom: 20px;
+
+    border-radius: 8px;
+    border: 1px solid #555555;
+
+    background: #080808;
+    color: #ffffff;
+
+    font-size: 16px;
+    outline: none;
+}
+
+.signup-box input:focus {
+    border-color: #ff1a1a;
+
+    box-shadow:
+        0 0 10px rgba(255, 26, 26, 0.15);
+}
+
+.signup-box button {
+    width: 100%;
+    font-size: 16px;
+}
+
+#signup-status {
+    text-align: center;
+    margin-top: 20px;
+    color: #ff1a1a;
+}
+
+/* =========================
+   TUTORIALS
+========================= */
+
+#tutorials {
+    background: #080808;
+}
+
+.tutorial-card {
+    background: #161616;
+    border: 1px solid #555555;
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+}
+
+.tutorial-card h2 {
+    color: #ff1a1a;
+    margin-bottom: 15px;
+}
+
+.tutorial-card p {
+    color: #d0d0d0;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    text-align: center;
+    padding: 40px;
+
+    background: #161616;
+    color: #b0b0b0;
+
+    border-top: 1px solid #555555;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+    nav {
+        padding: 15px 20px;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav h2 {
+        font-size: 20px;
+    }
+
+    nav div {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    .hero h1 {
+        font-size: 45px;
+    }
+
+    .hero p {
+        font-size: 18px;
+    }
+
+    section {
+        padding: 80px 20px;
+    }
+
+    section h1 {
+        font-size: 35px;
+    }
+
+    .signup-box {
+        padding: 25px;
+    }
+
+    .booster-box {
+        padding: 25px;
+    }
+
+    .booster-content > h2 {
+        font-size: 26px;
+    }
+
+    .booster-card {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .discord {
+        font-size: 17px;
+        padding: 14px 25px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .booster-box {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     NAVIGATION
+========================= -->
+
+ <nav>
+  <h2>BLOODSH3Ds Unity Hub</h2>
+   <div>
+    <a href="#join">Join</a>
+     <a href="#Projects">Projects</a>
+      <a href="#Packages">Packages</a>
+        <a href="#Scripts">Scripts</a>
+      <a href="#Tools">Tools</a>
+     <a href="#Tutorials">Tutorials</a>
+    <a href="#🚀Booster🚀">🚀Booster🚀</a>
+   </div>
+</nav>
+
+
+<!-- =========================
+     JOIN / HERO
+========================= -->
+
+<section id="join" class="hero">
+ <h1>Welcome!</h1>
+  <p>Download Projects, Packages, Scripts, Anti-Cheats, and tools
+   all in one place.</p>
+  <p>Boost The Server To Get Better Stuff.</p>
+ <a
+  class="discord"
+  href="https://discord.gg/YOURINVITE"
+  target="_blank"
+  rel="noopener noreferrer">
+  Join The Discord
+ </a>
+
+</section>
+
+
+<!-- =========================
+        PROJECTS
+========================= -->
+
+<section id="Projects">
+ <h1>Projects</h1>
+   <div class="grid">
+   <div class="card">
+  <h2>Newest Water-Tag ReMade!</h2>
+
+ <p>
+  Music-2022: Better City Revamp, Stump Revamp, ALL Creator Badges, All Forest Guide Colors, All 4 Creator Badges, Gorilla Mech Metro, Arcade, Gorilla-Shirts, Gorilla-Faces, Gorilla-Materials, etc...</p>
+ <a
+  class="download soon"
+  href="downloads/Newest Water-Tag ReMade.zip"
+  download>SOON!</a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PACKAGES
+========================= -->
+
+<section id="Packages">
+
+  <h1>Packages</h1>
+  
+  <div class="grid">
+  <div class="card">
+
+<h2>All Forest Guide Colors!</h2>
+
+<p>
+Description: Regular Forest Guide + all colors.
+</p>
+
+ <a
+    class="download soon"
+    href="downloads/Forest Guides.zip"
+    download>VERY SOON!</a>
+
+</div>
+
+  <div class="card">
+
+<h2>All Maps!</h2>
+
+<p>
+Description: Revamps: Wardrobe, Better City, Stump, Metro Map, Arcade Map.
+</p>
+
+ <a
+    class="download soon"
+    href="downloads/Revamps.zip"
+    download>VERY SOON!</a>
+
+</div>
+
+
+  <div class="card">
+
+<h2>Blink & Talking Mod!</h2>
+
+<p>
+Description: Adds Blinking & Talking Animations.
+</p>
+
+ <a
+    class="download soon"
+    href="downloads/Forest Guides.zip"
+    download>VERY SOON!</a>
+
+</div>
+      
+</div>
+
+</section>
+
+
+<!-- =========================
+     SCRIPTS
+========================= -->
+
+<section id="Scripts">
+
+    <h1>Scripts</h1>
+
+    <div class="grid">
+
+        <div class="card">
+
+            <h2>Additional Predictions!</h2>
+
+            <p>Description: Fixes Predictions</p>
+
+            <a
+                class="download soon"
+                href="downloads/AdditionalPrediction.cs"
+                download>
+                Download!
+            </a>
+
+        </div>
+
+                <div class="card">
+
+            <h2>Scaled Long Arms</h2>
+
+            <p>Description: Increase & Deccrease</p>
+
+            <a
+                class="download soon"
+                href="downloads/ScaledLongArms.Zip"
+                download>
+                Download!
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     ANTI-CHEATS
+========================= -->
+
+<section id="Anti-Cheats">
+
+    <h1>Anti-Cheats</h1>
+
+    <div class="grid">
+
+        <div class="card">
+
+            <h2>ALL-Anti-Cheats!</h2>
+
+            <p>
+                Description: All The Anti-Cheats.
+            </p>
+
+            <a
+                class="download soon"
+                href="downloads/Anti-Cheats.zip"
+                download>
+                Download!
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     TOOLS
+========================= -->
+
+<section id="Tools">
+
+    <h1>Tools</h1>
+
+    <div class="grid">
+
+        <div class="card">
+
+            <h2>BloodSh3ds Asset Ripper</h2>
+
+            <p>
+                Description: Asset Ripper
+            </p>
+
+            <a
+                class="download soon"
+                href="downloads/BloodSh3ds Asset Ripper.zip"
+                download>
+                SOON!
+            </a>
+
+        <div class="card">
+
+            <h2>Utility Shed</h2>
+
+            <p>
+                Description: Mesh-Combiner, Mesh-Decombiner, Static-All, Probuilderize-All
+            </p>
+
+            <a
+                class="download soon"
+                href="downloads/UtilityShed.cs"
+                download>
+                Download!
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     TUTORIALS
+========================= -->
+
+<section id="Tutorials">
+
+    <h1>Tutorials</h1>
+
+    <div class="grid">
+
+        <div class="tutorial-card">
+
+            <h2>Tutorials/Methods</h2>
+
+            <p>
+                Tutorials and Fixing guides.
+            </p>
+
+        <div class="card">
+
+            <h2>dll method</h2>
+
+            <p>
+1. Open Project In Unity ( Install editor Version If Needed )
+<p>
+<p>
+2. install Packages
+- mathmatics, burst, Input Systems, XR Interation ToolsKit, XR Interaction Manager, Timeline, TextMesh Pro
+<p>
+<p>
+3. Sreach Unity. ( In Assets )
+<p>
+<p>
+4. delete : Unity.Mathmatics , Unity.Burst , Unity.BurstUnsafe , Unity.Input Systems , Unity.XR Interaction Manager , Unity.XR Interaction ToolKit , Unity.Timeline
+<p>
+<p>
+5. reopen project
+<p>
+<p>
+6. import fixed script and packages
+<p>
+        <div class="card">
+
+            <h2>Text Not appearing</h2>
+
+            <p>
+1. Make Sure TectMesh Pro Is Installed
+<p>
+<p>
+2. Go To Project Settings 
+<p>
+<p>
+3. Goo To TextMesg Pro
+<p>
+<p>
+4. Install Both Assets
+<p>
+<p>
+5. ReOpen Project
+            </p>
+       <div class="card">
+
+            <h2>UnSafe Code Error</h2>
+
+            <p>
+1. Go To Project Settings
+<p>
+<p>
+2. Go To Player Settings
+<p>
+<p>
+3. Go To Other Settings
+<p>
+<p>
+4. Check mark The Box That Says Allow UnSafe Code
+     <p>       
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     BOOSTER AREA
+========================= -->
+
+<section id="🚀Booster🚀">
+
+    <h1>🚀 Booster Area🚀</h1>
+
+
+    <!-- PASSWORD SCREEN -->
+
+    <div
+        class="booster-box"
+        id="boosterBox">
+
+        <h2>🚀 Booster Access🚀</h2>
+
+        <p>
+            Enter the booster code to access this area.
+        </p>
+
+        <input
+            type="password"
+            id="boosterCode"
+            class="booster-input"
+            placeholder="Enter booster code"
+            autocomplete="off"
+        >
+
+        <button
+            type="button"
+            class="booster-button"
+            onclick="unlockBooster()">
+            Unlock Booster Area
+        </button>
+
+        <p
+            id="errorMessage"
+            class="error-message">
+            ❌ Incorrect code.
+        </p>
+
+    </div>
+
+
+    <!-- BOOSTER CONTENT -->
+
+    <div
+        class="booster-content"
+        id="boosterContent">
+
+        <h2>Welcome To The Booster Area</h2>
+
+        <div class="booster-card">
+
+            <h3>Exclusive Booster Content</h3>
+
+            <p>
+                Thank you for boosting the Discord!
+                You now have access to the exclusive
+                booster area.
+            </p>
+
+            <a
+                class="download"
+                href="downloads/booster.zip"
+                download>
+                Download Booster File
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    © 2026 ANG3LIC HUB • Credits Are In Project Folder.
+
+</footer>
+
+
+<script>
+
+/* =========================================
+   BOOSTER CODE
+=========================================
+
+   Change this to whatever password you want.
+
+   Example:
+   const BOOSTER_CODE = "MYSECRET123";
+
+========================================= */
+
+const BOOSTER_CODE = "Booster2026";
+
+
+/* =========================================
+   UNLOCK BOOSTER
+========================================= */
+
+function unlockBooster() {
+
+    const input =
+        document.getElementById("boosterCode").value.trim();
+
+    const boosterBox =
+        document.getElementById("boosterBox");
+
+    const boosterContent =
+        document.getElementById("boosterContent");
+
+    const errorMessage =
+        document.getElementById("errorMessage");
+
+
+    if (input === BOOSTER_CODE) {
+
+        /* Hide password screen */
+        boosterBox.style.display = "none";
+
+        /* Show booster content */
+        boosterContent.style.display = "block";
+
+        /* Hide error */
+        errorMessage.style.display = "none";
+
+    } else {
+
+        /* Show error */
+        errorMessage.style.display = "block";
+
+        /* Clear input */
+        document.getElementById("boosterCode").value = "";
+
+        /* Put cursor back into input */
+        document.getElementById("boosterCode").focus();
+
+    }
+
+}
+
+
+/* =========================================
+   ENTER KEY SUPPORT
+========================================= */
+
+document
+    .getElementById("boosterCode")
+    .addEventListener("keydown", function(event) {
+
+        if (event.key === "Enter") {
+            unlockBooster();
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

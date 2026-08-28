@@ -1,0 +1,185 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#0d1117;
+    color:white;
+}
+
+nav{
+    position:fixed;
+    width:100%;
+    top:0;
+    background:#161b22;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 50px;
+    z-index:1000;
+    box-shadow:0 3px 10px rgba(0,0,0,.5);
+}
+
+nav h2{
+    color:#58a6ff;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#58a6ff;
+}
+
+.hero{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.hero h1{
+    font-size:65px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    color:#b0b0b0;
+    font-size:22px;
+    margin-bottom:35px;
+}
+
+.discord{
+    background:#5865F2;
+    color:white;
+    text-decoration:none;
+    padding:16px 35px;
+    border-radius:12px;
+    font-size:20px;
+    transition:.3s;
+}
+
+.discord:hover{
+    background:#7289da;
+    transform:scale(1.05);
+}
+
+section{
+    padding:100px 50px;
+}
+
+section h1{
+    text-align:center;
+    margin-bottom:50px;
+    font-size:45px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:#161b22;
+    border-radius:12px;
+    padding:25px;
+    text-align:center;
+    transition:.3s;
+    border:1px solid #30363d;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card h2{
+    margin-bottom:15px;
+}
+
+.card p{
+    color:#b8b8b8;
+    margin-bottom:25px;
+}
+
+.download{
+    display:inline-block;
+    background:#238636;
+    color:white;
+    text-decoration:none;
+    padding:12px 25px;
+    border-radius:8px;
+    transition:.3s;
+}
+
+.download:hover{
+    background:#2ea043;
+}
+
+.signup-box{
+    max-width:420px;
+    margin:0 auto;
+    background:#161b22;
+    border:1px solid #30363d;
+    border-radius:12px;
+    padding:30px;
+    text-align:center;
+}
+
+.signup-box form{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.signup-box label{
+    text-align:left;
+    color:#b8b8b8;
+}
+
+.signup-box input{
+    background:#0d1117;
+    border:1px solid #30363d;
+    border-radius:8px;
+    color:white;
+    padding:12px 15px;
+    font-size:16px;
+    outline:none;
+    transition:.3s;
+}
+
+.signup-box input:focus{
+    border-color:#58a6ff;
+}
+
+.signup-box button{
+    border:none;
+    cursor:pointer;
+    font-size:16px;
+}
+
+#signup-status{
+    margin-top:15px;
+    color:#b8b8b8;
+}
+
+footer{
+    text-align:center;
+    padding:40px;
+    background:#161b22;
+    color:#888;
+}
